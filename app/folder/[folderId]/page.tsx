@@ -4,8 +4,8 @@ import { use } from "react";
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
 import LinkGrid from "@/components/LinkGrid";
-import { links } from "@/lib/data";
 import { useFolders } from "@/lib/folders-context";
+import { useLinks } from "@/lib/links-context";
 
 export default function FolderPage({
   params,
@@ -14,6 +14,7 @@ export default function FolderPage({
 }) {
   const { folderId } = use(params);
   const { folders } = useFolders();
+  const { links } = useLinks();
   const folder = folders.find((item) => item.id === folderId);
 
   return (

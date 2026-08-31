@@ -3,18 +3,49 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { folders } from "@/lib/data";
+import { useFolders } from "@/lib/folders-context";
+import { useLinks } from "@/lib/links-context";
+
+type OgData = {
+  title?: string;
+  description?: string;
+  image?: string;
+};
 
 export default function NewLinkForm() {
   const router = useRouter();
+  const { folders } = useFolders();
+  const { addLink } = useLinks();
   const [url, setUrl] = useState("");
   const [folderId, setFolderId] = useState(folders[0]?.id ?? "");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const isValid = url.trim() !== "";
+  const isValid = url.trim() !== "" && folderId !== "";
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!isValid) return;
+    if (!isValid || isSubmitting) return;
+
+    setIsSubmitting(true);
+    const trimmedUrl = url.trim();
+
+    let og: OgData | null = null;
+    try {
+      const res = await fetch(`/api/og?url=${encodeURIComponent(trimmedUrl)}`);
+      if (res.ok) {
+        og = await res.json();
+      }
+    } catch {
+      og = null;
+    }
+
+    addLink({
+      url: trimmedUrl,
+      folderId,
+      title: og?.title || trimmedUrl,
+      description: og?.description ?? "",
+      thumbnail: og?.image ?? "",
+    });
 
     router.push("/");
   }
@@ -63,10 +94,10 @@ export default function NewLinkForm() {
       <div className="flex gap-2">
         <button
           type="submit"
-          disabled={!isValid}
+          disabled={!isValid || isSubmitting}
           className="btn-primary rounded-md px-4 py-2 text-sm font-medium"
         >
-          저장
+          {isSubmitting ? "저장 중..." : "저장"}
         </button>
         <Link
           href="/"
