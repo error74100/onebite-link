@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import FolderListItem from "./FolderListItem";
-import { folders } from "@/lib/data";
+import { useFolders } from "@/lib/folders-context";
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const { folders } = useFolders();
   const isAllActive = pathname === "/";
 
   return (
