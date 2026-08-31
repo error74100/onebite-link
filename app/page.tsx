@@ -5,11 +5,11 @@ import { links } from "@/lib/data";
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 dark:bg-black">
+    <div className="flex flex-1 flex-col bg-[var(--bg)]">
       <Header />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />
-        <LinkGrid links={links} />
+        <LinkGrid links={links} title="전체 링크" />
       </div>
     </div>
   );

@@ -19,11 +19,11 @@ export default async function FolderPage({
   const folderLinks = links.filter((link) => link.folderId === folderId);
 
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 dark:bg-black">
+    <div className="flex flex-1 flex-col bg-[var(--bg)]">
       <Header />
       <div className="flex flex-1 overflow-hidden">
         <Sidebar />
-        <LinkGrid links={folderLinks} />
+        <LinkGrid links={folderLinks} title={folder.name} />
       </div>
     </div>
   );
